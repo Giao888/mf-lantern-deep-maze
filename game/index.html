@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Deep — The Sunken Maze</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(1200px 700px at 50% 30%, #0e2f45 0%, #06121c 70%);
+    color: #eaf6fb; font-family: Georgia, 'Times New Roman', serif;
+  }
+  #layout { display: flex; gap: 18px; padding: 16px; align-items: stretch; }
+  #sea {
+    border: 3px solid #2e5a72; border-radius: 14px; background: #06121c;
+    box-shadow: 0 18px 50px rgba(0,0,0,.55), inset 0 0 60px rgba(0,0,0,.4);
+    cursor: pointer;
+  }
+  #panel {
+    width: 308px; display: flex; flex-direction: column; gap: 10px;
+    background: linear-gradient(180deg, #0d2a3f, #0a2233);
+    border: 3px solid #2e5a72; border-radius: 14px; padding: 16px 18px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.55);
+  }
+  #panel h1 { margin: 0; font-size: 30px; color: #ffd97a; letter-spacing: .5px; }
+  #panel .sub { margin: -6px 0 2px; color: #8fb8c9; font-style: italic; font-size: 15px; }
+  #hud-floor { font-size: 17px; color: #bfe9ff; }
+  #hud-hearts { font-size: 24px; color: #ff6b7a; letter-spacing: 3px; line-height: 1; }
+  .oilbar { height: 14px; border: 1px solid #2e5a72; border-radius: 7px; overflow: hidden; background: #06121c; }
+  #hud-oil-fill { height: 100%; width: 77%; background: #ffb84d; transition: width .2s; }
+  #hud-oil-text, #hud-key { font-size: 15px; color: #8fb8c9; }
+  .row { display: flex; justify-content: space-between; font-size: 17px; }
+  #hud-score { color: #ffd97a; font-weight: bold; }
+  #hud-objective { font-size: 16px; color: #ffd97a; min-height: 40px; }
+  #hud-charted { font-size: 14px; color: #8fb8c9; letter-spacing: .4px; }
+  #chart { border: 2px solid #2e5a72; border-radius: 10px; background: #081c2c; width: 100%; }
+  #hud-message { font-size: 15px; color: #eaf6fb; min-height: 38px; font-style: italic; }
+  .controls { font-size: 13.5px; color: #8fb8c9; line-height: 1.55; border-top: 1px solid #2e5a72; padding-top: 10px; }
+  .controls b { color: #eaf6fb; font-weight: normal; }
+</style>
+</head>
+<body>
+<div id="layout">
+  <canvas id="sea" width="880" height="660"></canvas>
+  <aside id="panel">
+    <h1>🏮 Lantern Deep</h1>
+    <p class="sub">The Sunken Maze — five floors down to daylight</p>
+    <div id="hud-floor">Floor 1 / 5</div>
+    <div id="hud-hearts">♥♥♥♥♡♡</div>
+    <div class="oilbar"><div id="hud-oil-fill"></div></div>
+    <div id="hud-oil-text">Lantern oil</div>
+    <div class="row"><span id="hud-coins">◉ 0 coins</span><span id="hud-score">Score 0</span></div>
+    <div class="row"><span id="hud-time">⏱ 0:00</span><span id="hud-steps">Steps 0</span></div>
+    <div id="hud-key">🗝️ Brass key lost in the dark</div>
+    <div id="hud-objective">Objective: find the brass key, then the sun-gate ★</div>
+    <div id="hud-charted">MAP — fills as you walk · 0% charted</div>
+    <canvas id="chart" width="272" height="204"></canvas>
+    <div id="hud-message"></div>
+    <div class="controls">
+      <b>Arrows / WASD</b> swim · <b>Shift</b> hurry<br>
+      <b>Click</b> a charted cell to auto-walk there<br>
+      <b>P</b> pause · <b>R</b> restart · <b>M</b> mute · <b>Enter</b> dive<br>
+      Wraiths wake near your light. Oil flasks keep it burning.
+    </div>
+  </aside>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
